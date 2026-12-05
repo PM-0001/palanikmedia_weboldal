@@ -49,7 +49,7 @@
 </head>
 <body>
   <header class="top">
-    <a href="/" class="logo" aria-label="Palanik Media – vissza a főoldalra">Palanik<span aria-hidden="true">Media</span></a>
+    <a href="/" data-home="" class="logo" aria-label="Palanik Media – vissza a főoldalra">Palanik<span aria-hidden="true">Media</span></a>
   </header>
   <main>
     <div>
@@ -57,11 +57,22 @@
       <h1>Ez az oldal nem található</h1>
       <p>Lehet, hogy elírás történt a címben, vagy az oldal már nem létezik. A főoldalon mindent megtalál, amit keres.</p>
       <div class="ctas">
-        <a href="/" class="btn btn-main">Vissza a főoldalra</a>
-        <a href="/#foglalas" class="btn btn-ghost">Időpontot foglalok</a>
+        <a href="/" data-home="" class="btn btn-main">Vissza a főoldalra</a>
+        <a href="/#foglalas" data-home="#foglalas" class="btn btn-ghost">Időpontot foglalok</a>
       </div>
     </div>
   </main>
   <footer>© 2026 Palanik Media – Minden jog fenntartva.</footer>
+  <script>
+  // GitHub Pages projektoldalon (felhasznalo.github.io/repo/) a főoldal a repó mappájában van, saját domainen a gyökérben
+  (function(){
+    var base='/';
+    if(/\.github\.io$/i.test(location.hostname)){
+      var seg=location.pathname.split('/')[1];
+      if(seg) base='/'+seg+'/';
+    }
+    document.querySelectorAll('a[data-home]').forEach(function(a){ a.setAttribute('href', base + (a.getAttribute('data-home')||'')); });
+  })();
+  </script>
 </body>
 </html>
