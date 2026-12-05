@@ -1,0 +1,19 @@
+# Titkos adatok és kulcsok – soha ne kerüljenek gitbe
+.env
+.env.*
+*.key
+*.pem
+secrets*
+.ghtoken
+
+# Rendszer- és munkafájlok (nem részei az élő weboldalnak)
+.DS_Store
+node_modules/
+temporary screenshots/
+CLAUDE.md
+SKILL.md
+eszkozok/
+weboldal_szoveg/
+logo-preview.html
+landing_page_kepek/*.png
+landing_page_kepek/*.jpg

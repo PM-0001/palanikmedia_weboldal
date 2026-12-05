@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palanik Media — Webáruházak kis- és családi vállalkozásoknak</title>
+<meta name="description" content="Webáruházak kis- és családi vállalkozásoknak – borászatoknak, kézműveseknek, helyi termelőknek és üzleteknek. Ingyenes, 15 perces konzultáció Zoomon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Brand palette — Modern Minimal & Editorial */
+    --bg:#FAF6F0;             /* 60% háttér */
+    --white:#FFFFFF;          /* 30% felületek / kártyák */
+    --charcoal:#1F2B25;       /* 30% sötét szekciók */
+    --ink:#1C1917;            /* elsődleges szöveg */
+    --accent:#B5482A;         /* 10% akcent */
+    /* Derived tokens (legacy names kept so components stay wired) */
+    --green:var(--charcoal);
+    --sand:#F3E8DA;
+    --violet:var(--accent);
+    --bg-a:var(--bg);
+    --white-a:var(--sand);
+    --glass:var(--bg);
+    --muted:#5E554C;
+    --sage:#2F5D50;           /* másodlagos szín */
+    --honey:#E3A93B;          /* apró kiegészítő */
+    --blue:var(--accent);
+    --orange:var(--sand);
+    --orange-soft:var(--sand);
+    --line:#E4D8C8;
+    --bar:#EFE6DA;
+    --ease-spring:cubic-bezier(.34,1.56,.64,1);
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --shadow-float:0 1px 2px rgba(17,19,21,.04),0 12px 24px -8px rgba(17,19,21,.08),0 32px 64px -20px rgba(17,19,21,.14),0 40px 90px -40px rgba(181,72,42,.14);
+    --shadow-elev:0 1px 2px rgba(17,19,21,.04),0 10px 28px -10px rgba(17,19,21,.10),0 24px 48px -24px rgba(17,19,21,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+
+  /* ---------- Blur aura: the three brand colours melt into each other behind the page ---------- */
+  .aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .aura i{position:absolute;border-radius:50%;filter:blur(120px);will-change:transform}
+  .aura{position:absolute;height:1100px}
+  .aura .a1{display:none}
+  .aura .a2{width:46vw;height:30vw;right:-10vw;top:4vw;background:var(--accent);opacity:.08}
+  .aura .a3{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .aura .a1{animation:drift1 26s ease-in-out infinite alternate}
+    .aura .a2{animation:drift2 32s ease-in-out infinite alternate}
+    .aura .a3{animation:drift1 38s ease-in-out infinite alternate-reverse}
+    @keyframes drift1{to{transform:translate(12vw,8vh) scale(1.12)}}
+    @keyframes drift2{to{transform:translate(-14vw,10vh) scale(.9)}}
+  }
+  /* grain to keep the large blurs from banding */
+  .grain{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.025;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* reusable local glow */
+  .glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+  .display{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-0.02em}
+  .display{font-variation-settings:"opsz" 32}
+  .logo{font-variation-settings:"opsz" 96}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px;margin:0 auto}
+  @media(min-width:768px){.wrap{padding:0 40px}}
+  @media(min-width:1100px){.wrap{padding:0 80px}}
+
+  .sec{padding:64px 0}
+  @media(min-width:1024px){.sec{padding:88px 0}}
+  .bg-base{background:var(--bg-a)}
+  .bg-alt{background:var(--white-a)}
+  .sec,.hero{position:relative;isolation:isolate}
+
+  .h2{font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1.08;margin:0}
+  .lead{color:var(--muted);font-size:17px;line-height:1.55}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;border:0;
+       transition:transform .35s var(--ease-spring),opacity .2s ease,box-shadow .3s var(--ease-out);will-change:transform}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn:focus-visible,.navlink:focus-visible,summary:focus-visible,.footlink:focus-visible,.logo:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{box-shadow:0 10px 24px -10px rgba(17,19,21,.55)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px -12px rgba(181,72,42,.7)}
+  .btn-blue:hover{box-shadow:0 14px 30px -12px rgba(181,72,42,.8)}
+  .btn-ghost{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+  /* ---------- Nav ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;height:94px}
+  /* Logó: egymás alatti verzál blokk – PALANIK / MEDIA */
+  .logo{display:inline-flex;flex-direction:column;line-height:.86;white-space:nowrap;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-radius:6px;transition:opacity .25s var(--ease-out),transform .35s var(--ease-spring)}
+  .logo .logo-m{display:flex;align-items:center;gap:.18em;margin-top:4px;font-size:9.5px;font-weight:500;letter-spacing:.42em;color:var(--sage)}
+  .logo .logo-m::before{content:"/";color:var(--accent);font-weight:800;letter-spacing:0}
+  .logo:hover{opacity:.8}
+  .logo:active{transform:scale(.97)}
+  .navlinks{display:flex;align-items:center;gap:24px}
+  .navlink{color:var(--ink);text-decoration:none;font-size:17px;font-weight:500;border-radius:6px;position:relative}
+  .navlink::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+  .navlink:hover::after{transform:scaleX(1)}
+  .navlink:active{opacity:.6}
+  .nav .btn{height:46px;padding:0 22px;font-size:17px;font-weight:600;margin-left:4px}
+  @media(max-width:860px){.navlink{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero h1{font-size:clamp(44px,7.6vw,72px);font-weight:700;line-height:72px;margin:50px auto 0;max-width:780px;text-align:center}
+  @media(max-width:900px){.hero h1{line-height:1}}
+  .hero .sub{max-width:540px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:19px;line-height:30px}
+  .hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin-top:30px}
+  .hero .ctas .btn{height:57px;padding:0 28px;font-size:17px}
+
+  .show{position:relative;margin-top:60px;height:372px;padding-bottom:97px;box-sizing:content-box}
+  .shot{position:absolute;top:0;margin:0;background:#fff;border-radius:14px;z-index:1;
+    box-shadow:0 1px 2px rgba(17,19,21,.06),0 10px 24px -8px rgba(17,19,21,.16),0 30px 60px -24px rgba(17,19,21,.28);
+    transition:transform .6s var(--ease-spring),opacity .4s var(--ease-out),z-index 0s .6s;cursor:zoom-in}
+  .shot .chrome{height:24px;background:#ECEDF0;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:14px 14px 0 0}
+  .shot .chrome i{width:8px;height:8px;border-radius:50%;background:#D4D6DC}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:1400/804;border-radius:0 0 14px 14px}
+  .shot-side{top:74px;width:430px;transition:transform .6s var(--ease-spring),opacity .4s var(--ease-out),z-index 0s 0s}
+  .shot-side .chrome{height:20px}
+  .shot-left{left:0;transform-origin:left center}
+  .shot-right{right:0;transform-origin:right center}
+  .shot-center{left:50%;width:600px;margin-left:-300px;z-index:2;transform-origin:center 60%;
+    box-shadow:0 1px 2px rgba(17,19,21,.06),0 14px 30px -10px rgba(17,19,21,.2),0 40px 80px -28px rgba(17,19,21,.35)}
+  /* hover / keyboard focus: bring the image fully forward */
+  .shot:hover,.shot:focus-visible{z-index:10;transition:transform .6s var(--ease-spring),opacity .4s var(--ease-out),z-index 0s 0s}
+  /* another image is active: drop this one behind immediately so it never lingers over the new one */
+  .show:has(.shot:hover) .shot:not(:hover),.show:has(.shot:focus-visible) .shot:not(:focus-visible){transition:transform .6s var(--ease-spring),opacity .4s var(--ease-out),z-index 0s 0s}
+  .shot-side:hover,.shot-side:focus-visible{transform:translateY(-40px) scale(1.3)}
+  .shot-center:hover,.shot-center:focus-visible{transform:translateY(-8px) scale(1.06)}
+  .shot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .shot::after{content:"";position:absolute;inset:0;border-radius:14px;background:rgba(248,249,250,.55);opacity:0;pointer-events:none;transition:opacity .4s var(--ease-out)}
+  .show:has(.shot:hover) .shot:not(:hover)::after,.show:has(.shot:focus-visible) .shot:not(:focus-visible)::after{opacity:1}
+  @media (prefers-reduced-motion:reduce){.shot{transition:none}}
+  @media(max-width:1099px){
+    .show{height:auto;padding-bottom:72px}
+    .shot-side{display:none}
+    .shot-center{position:relative;left:auto;margin:0 auto;width:100%;max-width:600px}
+    .shot-center:hover,.shot-center:focus-visible{transform:scale(1.02)}
+  }
+
+  /* ---------- Before / After ---------- */
+  .ba-head p{max-width:600px;margin:8px 0 0}
+  .ba{display:grid;gap:24px;margin-top:36px}
+  .cs{margin-top:32px}
+  .cs-dots{display:flex;justify-content:center;gap:4px;margin-top:20px}
+  .cs-dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .cs-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(17,19,21,.2);transition:transform .35s var(--ease-spring),background-color .3s var(--ease-out)}
+  .cs-dot:hover::before{transform:scale(1.25);background:rgba(17,19,21,.4)}
+  .cs-dot:active::before{transform:scale(.9)}
+  .cs-dot:focus-visible{outline:3px solid var(--accent);outline-offset:0}
+  .cs-dot.is-active::before{background:var(--accent);transform:scale(1.2)}
+  .cs-track{display:grid}
+  .cs-slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:opacity .6s var(--ease-out),transform .6s var(--ease-spring),visibility 0s .6s}
+  .cs-slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-spring),visibility 0s 0s}
+  @media(prefers-reduced-motion:reduce){.cs-slide,.cs-slide.is-active{transition:none;transform:none}}
+  .ba-item{margin:0;min-width:0}
+  .frame{border-radius:14px;overflow:hidden;background:var(--white)}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:1400/804}
+  .frame-old{box-shadow:0 1px 2px rgba(17,19,21,.06),0 8px 20px -10px rgba(17,19,21,.22);filter:saturate(.85)}
+  .frame-new{box-shadow:var(--shadow-elev)}
+  .ba-item figcaption{margin-top:14px;text-align:center;font-style:italic;font-size:16px;color:var(--muted,#52525B)}
+  .ba-arrow{display:flex;align-items:center;justify-content:center}
+  .ba-arrow-dot{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+    box-shadow:0 2px 4px rgba(181,72,42,.18),0 10px 24px -8px rgba(181,72,42,.45);transform:rotate(90deg)}
+  @media(min-width:900px){.ba{grid-template-columns:1fr auto 1fr;align-items:start}.ba-arrow{align-self:stretch;padding-bottom:36px}.ba-arrow-dot{transform:none}}
+
+  /* ---------- About ---------- */
+  .about{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.about{grid-template-columns:575fr 497fr;gap:48px}}
+  .video{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;background:var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;cursor:pointer;border:0;width:100%;font:inherit;box-shadow:var(--shadow-float)}
+  .video::before,.video::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;transition:transform 1.2s var(--ease-out)}
+  .video::before{width:55%;aspect-ratio:1;right:-12%;top:-30%;background:var(--accent);opacity:.35}
+  .video::after{display:none}
+  .video:hover::before{transform:translate(-8%,8%) scale(1.08)}
+  .video .play{width:62px;height:62px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease-spring);box-shadow:0 0 0 10px rgba(181,72,42,.2),0 10px 30px -8px rgba(181,72,42,.8)}
+  .video:hover .play{transform:scale(1.1)}
+  .video:active .play{transform:scale(.95)}
+  .video:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+  .video .vc{font-size:17px;font-weight:500;line-height:1.3}
+  .about h2{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin:0}
+  .about p{margin:14px 0 0;color:var(--muted);font-size:19px;line-height:1.65}
+
+  /* ---------- Features ---------- */
+  .cards{display:grid;gap:20px;margin-top:36px}
+  @media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(17,19,21,.04);border-radius:16px;padding:26px 28px 34px;transition:transform .45s var(--ease-spring)}
+  .card:hover{transform:translateY(-3px)}
+  .card h3{font-size:21px;font-weight:600;margin:0;line-height:1.3;letter-spacing:-0.01em}
+  .card p{margin:8px 0 0;color:var(--muted);font-size:16px;line-height:25.5px}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:16px;margin-top:40px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:768px){.steps{grid-template-columns:repeat(5,1fr)}}
+  .step{border-top:3px solid var(--ink);padding-top:14px}
+  .step.last{border-color:var(--violet)}
+  .step b{display:block;font-size:17px;font-weight:700;line-height:1.5}
+  .step span{display:block;color:var(--muted);font-size:18px;line-height:1.5}
+
+  .offer{position:relative;overflow:hidden;isolation:isolate;margin-top:96px;background:var(--charcoal);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:24px;
+         box-shadow:0 2px 4px rgba(17,19,21,.08),0 24px 50px -24px rgba(17,19,21,.45)}
+  .offer::before{content:"";position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;width:380px;height:380px;right:-40px;top:-220px;background:var(--accent);opacity:.45}
+  .offer .btn-dark{background:var(--accent)}
+  .offer .btn-dark:hover{box-shadow:0 12px 30px -10px rgba(181,72,42,.8)}
+  @media(min-width:900px){.offer{flex-direction:row;align-items:center;justify-content:space-between;min-height:174px}}
+  .offer h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.1;margin:0}
+  .offer p{margin:8px 0 0;font-size:19px;line-height:1.5;color:#C9CAD1}
+  .offer .btn{height:57px;padding:0 32px;font-size:17px;flex-shrink:0}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:28px;display:grid;gap:12px}
+  details{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(17,19,21,.04);border-radius:14px;padding:16px 20px}
+  details[open]{box-shadow:inset 0 0 0 1px rgba(181,72,42,.3)}
+  summary::marker{color:var(--violet)}
+  summary{cursor:pointer;font-weight:600;font-size:17px;line-height:25px;border-radius:6px;display:list-item;transition:opacity .2s ease}
+  summary:hover{opacity:.75}
+  summary:active{opacity:.55}
+  details p{margin:9px 0 0;font-size:17px;color:var(--ink);line-height:25px}
+
+  /* ---------- Booking ---------- */
+  .book-head{text-align:center}
+  .book-head p{margin:12px 0 0}
+  .form{margin-top:30px;background:var(--white);border-radius:24px;padding:28px;box-shadow:var(--shadow-float)}
+  .field{display:block;margin-top:18px}
+  #booking-fields > .form-grid:first-child{margin-top:-18px}
+  .field span{display:block;font-size:18px;line-height:1.4;margin-bottom:10px}
+  .field input{width:100%;height:52px;border-radius:10px;border:1.5px solid var(--line);padding:0 16px;font:inherit;font-size:17px;color:var(--ink);background:#fff;outline:none}
+  .field input:hover{border-color:#A1A1AA}
+  .field input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(181,72,42,.18)}
+  .form .btn{width:100%;height:57px;margin-top:20px;font-size:18px}
+
+  /* ---------- Footer ---------- */
+  footer{position:relative;overflow:hidden;isolation:isolate;background:var(--charcoal);color:#C9CAD1;font-size:18px}
+  footer::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-260px;border-radius:50%;background:var(--accent);opacity:.22;filter:blur(80px);z-index:-1}
+  .foot-menus{display:grid;gap:40px;padding-top:64px;padding-bottom:48px}
+  @media(min-width:640px){.foot-menus{grid-template-columns:repeat(2,max-content);column-gap:120px}}
+  @media(min-width:900px){.foot-menus{grid-template-columns:max-content max-content 1fr}.foot-contact{justify-self:end}}
+  .foot-contact{display:grid;gap:14px;align-content:start;padding-top:2px}
+  .foot-ci{display:inline-flex;align-items:center;gap:12px;font-size:16px;line-height:1.4}
+  .foot-ci svg{flex:none;color:var(--honey)}
+  .foot-title{margin:0 0 18px;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#fff}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .foot-col .footlink{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+  .copyright{margin:0;padding:22px 0 28px;border-top:1px solid rgba(250,246,240,.12);font-size:14px;line-height:1.5;color:#A8AFA9}
+  .footlink{color:inherit;text-decoration:none;border-radius:4px}
+  .footlink:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .footlink:active{opacity:.7}
+
+  /* ---------- Copy-driven additions ---------- */
+  .hero h1{max-width:980px}
+  .hero .sub{max-width:720px}
+  .hero .note{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted);line-height:1.5}
+  .hero .note b{color:var(--accent);font-weight:600}
+  .ba-head p{max-width:680px}
+  .about-media{display:flex;flex-direction:column;gap:14px}
+  .about-name{margin:0;font-size:16px;color:var(--muted);line-height:1.5}
+  .about-name b{color:var(--ink);font-weight:600}
+  .about p+p{margin-top:16px}
+  .about p{font-size:18px}
+  .feat-head .h2{max-width:820px}
+  .feat-head p{max-width:680px;margin:14px 0 0}
+  /* centred section heads */
+  .faq-head{text-align:center}
+  .ba-head,.feat-head,.steps-head{text-align:center}
+  .ba-head .h2,.feat-head .h2,.steps-head{margin-left:auto;margin-right:auto;text-wrap:balance}
+  .ba-head p,.feat-head p{margin-left:auto;margin-right:auto}
+  .card p{font-size:16px}
+  .owner{margin-top:20px;display:flex;gap:16px;align-items:flex-start;background:var(--charcoal);color:#E4E4E7;border-radius:16px;padding:22px 28px;font-size:17px;line-height:1.6}
+  .owner svg{flex-shrink:0;margin-top:2px}
+  .owner b{color:#fff;font-weight:600}
+  .step b{margin-bottom:6px}
+  .step p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+  .offer p{max-width:700px}
+  .form-grid{display:grid;gap:0 16px}
+  @media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+  .field small{color:var(--muted);font-size:15px}
+  .form .alt{margin:14px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+  .form .alt b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .done{text-align:center;padding:36px 12px}
+  .done .tick{width:56px;height:56px;border-radius:50%;background:#F8E6DE;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+  .done h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-variation-settings:"opsz" 32;font-weight:700;font-size:28px;letter-spacing:-0.02em;line-height:1.2}
+  .done p{margin:10px auto 0;max-width:440px;color:var(--muted)}
+  [hidden]{display:none!important}
+
+  /* ---------- Entrance ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    .rise{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease-out) forwards}
+    .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+  /* Paletta A: kézműves meleg (terrakotta + zsályazöld + méz-arany) */
+  .card{box-shadow:inset 0 0 0 1px rgba(28,25,23,.06)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(520px 360px at 12% 18%,rgba(181,72,42,.16),transparent 70%),
+               radial-gradient(560px 380px at 88% 22%,rgba(47,93,80,.18),transparent 70%),
+               radial-gradient(480px 300px at 50% 70%,rgba(227,169,59,.14),transparent 70%)}
+  .bg-sage{background:var(--sage)}
+  .bg-sage h2{color:#fff}
+  .bg-sage p{color:#DCE7E1}
+  .bg-sage .about-name,.bg-sage .about-name b{color:#fff}
+  .bg-sage .video{box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .offer::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;width:320px;height:320px;left:-80px;bottom:-200px;background:var(--honey);opacity:.25}
+  footer::before{background:var(--sage);opacity:.6}
+  .card h3::before{content:"";display:block;width:28px;height:3px;border-radius:3px;background:var(--honey);margin-bottom:14px}
+  .tel-link{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;border-radius:4px;white-space:nowrap}
+  .tel-link:hover{text-decoration-color:var(--accent);color:var(--accent)}
+  .tel-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .tel-link:active{opacity:.7}
+  /* Hero háttéranimáció: keringő pontok + elmosott átmenet az alján */
+  .hero-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:-1;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(243,232,218,0),var(--sand));
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+</style>
+<style id="preflight">
+/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="bg-base hero">
+  <canvas class="hero-dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Fő navigáció">
+      <a href="#" class="logo" aria-label="Palanik Media – vissza az oldal tetejére">Palanik<span class="logo-m" aria-hidden="true">Media</span></a>
+      <div class="navlinks">
+        <a href="#szolgaltatasok" class="navlink">Szolgáltatások</a>
+        <a href="#esettanulmanyok" class="navlink">Esettanulmányok</a>
+        <a href="#miert-en" class="navlink">Rólam</a>
+        <a href="#kerdesek" class="navlink">GYIK</a>
+        <a href="#foglalas" class="btn btn-blue">Időpontfoglalás</a>
+      </div>
+    </nav>
+
+    <h1 class="display rise d1">Online kirakat, ami vásárlókat hoz az üzletébe</h1>
+    <p class="sub rise d2">Webáruházak kis- és családi vállalkozásoknak – borászatoknak, kézműveseknek, helyi termelőknek és üzleteknek –, amelyek ugyanazt az igényességet és gondosságot tükrözik, mint az Ön termékei. Hogy azok a vásárlók is megtalálják, akik ma már online keresnek – akkor is, amikor az üzlet már zárva van.</p>
+    <div class="ctas rise d3">
+      <a href="#foglalas" class="btn btn-blue">Ingyenes konzultáció</a>
+      <a href="#esettanulmanyok" class="btn btn-ghost">Megnézem az eredményeket</a>
+    </div>
+    <p class="note rise d3">15 perc · Zoomon · kötetlenül, kötelezettség nélkül</p>
+
+    <div class="show rise d4">
+      <figure class="shot shot-side shot-left" tabindex="0">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="landing_page_kepek/hero-boraszat.webp?v=5" srcset="landing_page_kepek/hero-boraszat-800.webp?v=5 800w, landing_page_kepek/hero-boraszat.webp?v=5 1400w" sizes="(max-width: 700px) 92vw, 600px" width="1400" height="804" alt="Borászat webáruházának kezdőoldala: vörösbor csobban egy pohárban">
+      </figure>
+      <figure class="shot shot-side shot-right" tabindex="0">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="landing_page_kepek/hero-meheszet.webp?v=5" srcset="landing_page_kepek/hero-meheszet-800.webp?v=5 800w, landing_page_kepek/hero-meheszet.webp?v=5 1400w" sizes="(max-width: 700px) 92vw, 600px" width="1400" height="804" alt="Kézműves méhészet webáruházának kezdőoldala: méz csorog egy kanálba">
+      </figure>
+      <figure class="shot shot-center" tabindex="0">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="landing_page_kepek/hero-ekszer.webp?v=5" srcset="landing_page_kepek/hero-ekszer-800.webp?v=5 800w, landing_page_kepek/hero-ekszer.webp?v=5 1400w" sizes="(max-width: 700px) 92vw, 600px" width="1400" height="804" alt="Ékszerüzlet webáruházának kezdőoldala: elegáns üzletbelső vitrinekkel" fetchpriority="high">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- MIT KAP -->
+  <section id="szolgaltatasok" class="sec bg-alt">
+    <div class="wrap">
+      <div class="feat-head">
+        <h2 class="h2 display">Nem csak egy weboldalt kap, hanem egy teljes üzletirányító rendszert</h2>
+        <p class="lead">A webshopokat Shopify-on építem. Ez a világ egyik legismertebb webshoprendszere: stabil, biztonságos, és a kezelőfelülete magyarul is elérhető.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Kész, egyedi webshop</h3><p>Az üzlete stílusához igazított megjelenés, telefonon és számítógépen egyaránt. Feltöltött termékek, méret-, szín- vagy kiszerelésválasztás, kártyás fizetés, magyar szállítók (például GLS, Foxpost, MPL) és automatikus számlázás.</p></div>
+        <div class="card"><h3>Egy kezelőfelület mindenhez</h3><p>Rendelések, készlet, vásárlók és forgalmi kimutatások egy helyen, magyar nyelven, mobilon is. Látja, hányan nézték meg az oldalát, mit vettek és honnan érkeztek. A webshop összeköthető a Facebookkal, az Instagrammal és a Google-lel, így a hirdetései és az üzlete együtt dolgoznak.</p></div>
+        <div class="card"><h3>Havi karbantartás</h3><p>Frissítések, ellenőrzések, apró módosítások és segítség, amikor szüksége van rá. Ha új kollekció érkezik vagy akciót indítana, én intézem.</p></div>
+      </div>
+      <p class="owner">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6l-8-3Z" stroke="#E3A93B" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#E3A93B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b>A webshop az Ön nevén fut, az Öné marad.</b> Én csak az Ön engedélyével, munkatársi hozzáféréssel dolgozom benne, amit bármikor visszavonhat.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ESETTANULMÁNYOK -->
+  <section id="esettanulmanyok" class="sec bg-base">
+    <div class="wrap">
+      <div class="ba-head">
+        <h2 class="h2 display">Esettanulmányok</h2>
+        <p class="lead">Íme néhány példa arra, hogyan varázsolunk régi, elavult webshopokból új, modern és felhasználóbarát webáruházakat. Olyanokat, amelyekben a vásárló pár kattintással megtalálja, amit keres, és ahol egy drágább terméket is nyugodt szívvel megvesz.</p>
+      </div>
+      <div class="cs" aria-roledescription="körhinta" aria-label="Esettanulmányok">
+        <div class="cs-track" aria-live="polite">
+        <div class="ba cs-slide is-active" role="group" aria-roledescription="dia" aria-label="Ékszerüzlet – 1 / 3">
+          <figure class="ba-item">
+            <div class="frame frame-old"><img src="landing_page_kepek/ekszer-elotte.webp?v=2" srcset="landing_page_kepek/ekszer-elotte-800.webp?v=2 800w, landing_page_kepek/ekszer-elotte.webp?v=2 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="Az ékszerüzlet régi weboldala: 2016-os sablon, sötét menüsor, csúszkás fejléc, apró ikonok, süti-sáv és zsúfolt elrendezés"></div>
+            <figcaption>2016-os, elavult verzió</figcaption>
+          </figure>
+          <div class="ba-arrow" aria-hidden="true">
+            <span class="ba-arrow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <figure class="ba-item">
+            <div class="frame frame-new"><img src="landing_page_kepek/hero-ekszer.webp?v=5" srcset="landing_page_kepek/hero-ekszer-800.webp?v=5 800w, landing_page_kepek/hero-ekszer.webp?v=5 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="Az ékszerüzlet új, modern webáruháza: nagy, elegáns üzletbelső fotó, letisztult menü és egyértelmű vásárlás gomb"></div>
+            <figcaption>2026-os, modern verzió</figcaption>
+          </figure>
+        </div>
+        <div class="ba cs-slide" role="group" aria-roledescription="dia" aria-label="Borászat – 2 / 3" aria-hidden="true">
+          <figure class="ba-item">
+            <div class="frame frame-old"><img src="landing_page_kepek/bor-elotte.webp?v=1" srcset="landing_page_kepek/bor-elotte-800.webp?v=1 800w, landing_page_kepek/bor-elotte.webp?v=1 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A borászat régi weboldala: 2016-os sablon sötét fa háttérrel, kézírásos betűtípus, korhatár-ellenőrző felugró ablak és PDF-es árlista"></div>
+            <figcaption>2016-os, elavult verzió</figcaption>
+          </figure>
+          <div class="ba-arrow" aria-hidden="true">
+            <span class="ba-arrow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <figure class="ba-item">
+            <div class="frame frame-new"><img src="landing_page_kepek/hero-boraszat.webp?v=5" srcset="landing_page_kepek/hero-boraszat-800.webp?v=5 800w, landing_page_kepek/hero-boraszat.webp?v=5 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A borászat új, modern webáruháza: tűzpiros sáv és gomb, elegáns Garamond betűk, nagy fotó egy borospohárról"></div>
+            <figcaption>2026-os, modern verzió</figcaption>
+          </figure>
+        </div>
+        <div class="ba cs-slide" role="group" aria-roledescription="dia" aria-label="Méhészet – 3 / 3" aria-hidden="true">
+          <figure class="ba-item">
+            <div class="frame frame-old"><img src="landing_page_kepek/mez-elotte.webp?v=1" srcset="landing_page_kepek/mez-elotte-800.webp?v=1 800w, landing_page_kepek/mez-elotte.webp?v=1 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A méhészet régi weboldala: 2016-os sablon méhsejt mintás háttérrel, zöld fülekkel, oldalsávos menüvel és telefonos rendeléssel"></div>
+            <figcaption>2016-os, elavult verzió</figcaption>
+          </figure>
+          <div class="ba-arrow" aria-hidden="true">
+            <span class="ba-arrow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <figure class="ba-item">
+            <div class="frame frame-new"><img src="landing_page_kepek/hero-meheszet.webp?v=5" srcset="landing_page_kepek/hero-meheszet-800.webp?v=5 800w, landing_page_kepek/hero-meheszet.webp?v=5 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A méhészet új, modern webáruháza: mézsárga sáv és gomb, barátságos, vastag betűk, nagy fotó csorgó mézről"></div>
+            <figcaption>2026-os, modern verzió</figcaption>
+          </figure>
+        </div>
+        </div>
+        <div class="cs-dots"><button type="button" class="cs-dot is-active" aria-label="Ékszerüzlet példa" aria-pressed="true" data-i="0"></button><button type="button" class="cs-dot" aria-label="Borászat példa" aria-pressed="false" data-i="1"></button><button type="button" class="cs-dot" aria-label="Méhészet példa" aria-pressed="false" data-i="2"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIÉRT PONT ÉN? -->
+  <section id="miert-en" class="sec bg-sage">
+    <div class="wrap about">
+      <div class="about-media">
+        <button type="button" class="video" aria-label="Bemutatkozó videó lejátszása: Ismerjük meg egymást">
+          <span class="play"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2.5v21L22 13z" fill="#FFFFFF"/></svg></span>
+          <span class="vc">Ismerjük meg egymást · 1 perc</span>
+        </button>
+        <p class="about-name"><b>Palanik Máté</b> – a Palanik Media tulajdonosa</p>
+      </div>
+      <div>
+        <h2 class="display">Miért pont én?</h2>
+        <p>Kis- és családi vállalkozásokkal dolgozom – borászatokkal, kézműves műhelyekkel, helyi termelőkkel és üzletekkel –, mert tudom, mennyi munka és szívügy van minden egyes termékükben. Egy elavult webshop pont ezt nem mutatja meg – a vásárlók pedig, akik ma már a neten néznek körül, csendben továbbállnak a konkurenciához.</p>
+        <p>Nálam nincs ügyfélszolgálat és nincsenek közvetítők. Az első beszélgetéstől az átadásig – és utána is – velem dolgozik. Ha kérdése van, én mindig ott vagyok.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KÖZÖS MUNKA + CTA -->
+  <section class="sec bg-base">
+    <div class="wrap">
+      <h2 class="h2 display steps-head">Így fog kinézni a közös munkánk</h2>
+      <div class="steps">
+        <div class="step"><b>1. Online konzultáció</b><p>Itt kezdődik a közös munkánk. Egy kötetlen beszélgetésben megismerem az üzletét, a vásárlóit, és azt, hogy mit szeretne elérni.</p></div>
+        <div class="step"><b>2. A webáruház megtervezése és megépítése</b><p>Közösen eldöntjük, hogyan nézzen ki a webáruháza, aztán én munkához látok.</p></div>
+        <div class="step"><b>3. Véglegesítés és finomítás</b><p>Egyeztetjük az adatokat – termékfotókat, leírásokat, árakat, szállítási és jogi információkat –, és addig finomhangolunk, amíg minden a helyén nincs.</p></div>
+        <div class="step"><b>4. Átadás</b><p>A webáruháza az Ön kezébe kerül, és indulásra készen áll. Megmutatom a kezelőfelületet is: innentől látja, hányan nézik a termékeit, honnan érkeznek, és melyik hirdetése hoz valódi vásárlót.</p></div>
+        <div class="step last"><b>5. Havi szintű karbantartás</b><p>Nem hagyjuk magára. A háttérben folyamatosan dolgozunk, hogy a webáruháza a karácsonyi rohamban és egy nagy akció idején is hibátlanul működjön, Ön pedig nyugodtan az üzletére figyelhessen.</p></div>
+      </div>
+      <div class="offer">
+        <div>
+          <h2 class="display">Dolgozzunk együtt!</h2>
+          <p>Foglaljon egy Önnek alkalmas időpontot, és egy rövid, 15 perces beszélgetésben átbeszéljük, hogyan varázsolhatjuk újjá a webshopját – vagy hogyan indulhat el az első. Minél hamarabb kezdünk, annál több vásárló találja meg már a következő ünnepi szezonban.</p>
+        </div>
+        <a href="#foglalas" class="btn btn-dark">Időpontot foglalok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GYIK -->
+  <section id="kerdesek" class="sec bg-alt">
+    <div class="wrap">
+      <div class="narrow">
+        <h2 class="h2 display faq-head">GYIK</h2>
+        <div class="faq">
+          <details open><summary>Mennyibe kerül egy webshop?</summary><p>Az ár a termékek számától és a kért funkcióktól függ. A konzultáció után pontos, írásos árajánlatot kap, rejtett tételek nélkül.</p></details>
+          <details><summary>Milyen havi költségekkel kell számolnom?</summary><p>Három tétel van: a Shopify előfizetés (a legkisebb csomag jelenleg kb. [10.000] Ft/hó), néhány kiegészítő alkalmazás (például a számlázás), és a havi karbantartás díja: [15.000] Ft/hó. Az első beszélgetésen forintra lebontva megmutatom, mennyi lesz összesen.</p></details>
+          <details><summary>Mennyi idő alatt készül el?</summary><p>Általában 1 hét, attól számítva, hogy minden termékfotó és adat megérkezett.</p></details>
+          <details><summary>Nem értek a technikához. Tudom majd kezelni?</summary><p>Igen. A kezelőfelület magyar nyelvű, és az átadáskor lépésről lépésre megmutatom, amire szüksége lesz. Ha valamit mégsem szeretne maga intézni, a karbantartás részeként megcsinálom.</p></details>
+          <details><summary>Kié lesz a webshop?</summary><p>Az Öné. A webshop az Ön nevére szóló Shopify-fiókban fut, a vásárlói adatok és a domain is az Önéi. Én munkatársi hozzáféréssel dolgozom, amit bármikor visszavonhat.</p></details>
+          <details><summary>Működik a magyar fizetés, számlázás és szállítás?</summary><p>Igen. A vásárlók bankkártyával, Apple Pay-jel és Google Pay-jel fizethetnek, de az utánvétel is megoldható. A számlákat a Számlázz.hu vagy a Billingo automatikusan kibocsátja.</p></details>
+          <details><summary>Van már weboldalam. Mi lesz vele?</summary><p>Megnézem, mit érdemes megtartani belőle: szövegeket, képeket, a domain nevét. Az átállást úgy intézem, hogy a vásárlói továbbra is megtalálják.</p></details>
+          <details><summary>Mi a helyzet a jogi oldalakkal (ÁSZF, adatkezelés)?</summary><p>A webshopba beépítem az ÁSZF, az adatkezelési tájékoztató, az impresszum és a sütikezelés helyét.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDŐPONTFOGLALÁS -->
+  <section id="foglalas" class="sec bg-base">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="book-head">
+          <h2 class="h2 display">Beszélgessünk kötetlenül</h2>
+          <p class="lead">Egy negyedórás Zoom-beszélgetésben alaposan átbeszéljük, mi lenne a legjobb az Ön üzletének, és miért érné meg a közös munka. Nincs eladási nyomás, nincs kötelezettség – csak egy jó beszélgetés, ami után tudni fogja, merre érdemes továbblépni.</p>
+        </div>
+        <form class="form" id="booking" novalidate>
+          <div id="booking-fields">
+            <div class="form-grid">
+              <label class="field"><span>Az Ön neve</span><input type="text" name="nev" autocomplete="name" required minlength="2" maxlength="80"></label>
+              <label class="field"><span>Üzlete neve</span><input type="text" name="uzlet" autocomplete="organization" required minlength="2" maxlength="120"></label>
+              <label class="field"><span>Telefonszám</span><input type="tel" name="telefon" autocomplete="tel" required maxlength="20" pattern="\+?[0-9][0-9 \-]{6,18}" title="Csak számjegyek, szóköz és + jel, pl. +36 20 123 4567" inputmode="tel"></label>
+              <label class="field"><span>E-mail cím</span><input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+              <label class="field full"><span>Jelenlegi webshopja <small>(ha van)</small></span><input type="url" name="webshop" placeholder="pl. sajatuzletem.hu" autocomplete="url" maxlength="200" inputmode="url"></label>
+            </div>
+            <!-- spamcsapda: emberek nem látják és nem töltik ki, a robotok igen -->
+            <div class="hp" aria-hidden="true"><label>Ezt a mezőt hagyja üresen<input type="text" name="weboldal_cim" tabindex="-1" autocomplete="off"></label></div>
+            <button type="submit" class="btn btn-blue">Lefoglalom az időpontot</button>
+            <p class="alt">Inkább telefonálna? Hívjon bátran: <a href="tel:+36205393447" class="tel-link">+36 20 539 3447</a></p>
+          </div>
+          <div class="done" id="booking-done" hidden role="status" aria-live="polite">
+            <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#B5482A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Köszönöm, megkaptam.</h3>
+            <p>Hamarosan küldöm a Zoom-linket a megadott e-mail címre.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-menus">
+      <nav class="foot-col" aria-labelledby="foot-pm">
+        <h2 class="foot-title" id="foot-pm">Palanik Media</h2>
+        <ul>
+          <li><a href="#szolgaltatasok" class="footlink">Szolgáltatások</a></li>
+          <li><a href="#esettanulmanyok" class="footlink">Esettanulmányok</a></li>
+          <li><a href="#miert-en" class="footlink">Rólam</a></li>
+          <li><a href="#kerdesek" class="footlink">GYIK</a></li>
+          <li><a href="#foglalas" class="footlink">Időpontfoglalás</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-labelledby="foot-jogi">
+        <h2 class="foot-title" id="foot-jogi">Jogi nyilatkozatok</h2>
+        <ul>
+          <!-- TODO: a három jogi oldal még nem készült el; ha megvannak, ide kerül a hivatkozásuk -->
+          <li><a href="#" class="footlink">Impresszum</a></li>
+          <li><a href="#" class="footlink">Adatkezelési tájékoztató</a></li>
+          <li><a href="#" class="footlink">Süti tájékoztató</a></li>
+        </ul>
+      </nav>
+      <div class="foot-contact">
+        <a href="mailto:palanikmedia@gmail.com" class="footlink foot-ci">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>palanikmedia@gmail.com</span>
+        </a>
+        <a href="tel:+36205393447" class="footlink foot-ci">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+          <span>+36 20 539 3447</span>
+        </a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Palanik Media – Minden jog fenntartva.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const form = document.getElementById('booking');
+  form.addEventListener('input', function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    // szóközök levágása, a webshopcím kiegészítése https://-sel, ha hiányzik
+    form.querySelectorAll('input:not([type=hidden])').forEach(function (i) { i.value = i.value.trim(); });
+    const shop = form.elements.webshop;
+    if (shop.value && !/^https?:\/\//i.test(shop.value)) shop.value = 'https://' + shop.value;
+    // minimális hossz ellenőrzése minden esetben (a böngésző csak kézi gépelésnél nézi)
+    form.querySelectorAll('input[minlength]').forEach(function (i) {
+      i.setCustomValidity(i.value && i.value.length < i.minLength ? 'Kérjük, legalább ' + i.minLength + ' karaktert adjon meg.' : '');
+    });
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    // robot töltötte ki a rejtett mezőt: csendben eldobjuk
+    if (form.elements.weboldal_cim.value) return;
+    // TODO: itt kell elküldeni az adatokat egy űrlapkezelő szolgáltatásnak (pl. Formspree, Make, Zapier) vagy naptárnak.
+    document.getElementById('booking-fields').hidden = true;
+    const done = document.getElementById('booking-done');
+    done.hidden = false;
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+</script>
+<script>
+// Esettanulmányok: 3 másodpercenként váltakozó példák, a pontokkal kézzel is válthatók
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.cs-slide'));
+  var tabs=[].slice.call(document.querySelectorAll('.cs-dot'));
+  if(!slides.length) return;
+  var cur=0,timer;
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(s,k){var on=k===cur;s.classList.toggle('is-active',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');});
+    tabs.forEach(function(t,k){var on=k===cur;t.classList.toggle('is-active',on);t.setAttribute('aria-pressed',on?'true':'false');});
+  }
+  function start(){clearInterval(timer);timer=setInterval(function(){show(cur+1);},3000);}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i);start();});});
+  start();
+})();
+</script>
+<script>
+// Sima görgetés a belső hivatkozásokhoz (menü, CTA gombok): lassan indul, lassan áll meg
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var anim=null;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function scrollToY(y){
+    if(anim)cancelAnimationFrame(anim);
+    var start=window.pageYOffset,max=document.documentElement.scrollHeight-window.innerHeight;
+    y=Math.max(0,Math.min(y,max));
+    var dist=y-start;
+    if(reduce.matches||Math.abs(dist)<2){window.scrollTo(0,y);return;}
+    var dur=Math.min(1400,Math.max(650,Math.abs(dist)*.45)),t0=null;
+    function step(ts){
+      if(t0===null)t0=ts;
+      var t=Math.min(1,(ts-t0)/dur);
+      window.scrollTo(0,start+dist*ease(t));
+      if(t<1)anim=requestAnimationFrame(step);else anim=null;
+    }
+    anim=requestAnimationFrame(step);
+  }
+  // ha a látogató görget közben, átadjuk neki az irányítást
+  ['wheel','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(){if(anim){cancelAnimationFrame(anim);anim=null;}},{passive:true});});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var id=a.getAttribute('href');
+    var target=null;
+    try{ target=id==='#'?document.body:document.getElementById(decodeURIComponent(id.slice(1))); }catch(err){ target=null; }
+    if(!target)return;
+    e.preventDefault();
+    var y=id==='#'?0:target.getBoundingClientRect().top+window.pageYOffset;
+    scrollToY(y);
+    if(id!=='#'&&history.pushState)history.pushState(null,'',id);
+  });
+})();
+</script>
+<script>
+// Hero háttér: apró terrakotta pontok lassan keringenek
+(function(){
+  var c=document.querySelector('.hero-dots'); if(!c) return;
+  var hero=c.parentElement, ctx=c.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots=[], W=0, H=0, dpr=1, running=true, raf=null;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function build(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=hero.clientWidth; H=hero.clientHeight;
+    c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(520,Math.round(W*H/2600)); dots=[];
+    for(var i=0;i<n;i++) dots.push({cx:rnd(0,W),cy:rnd(0,H),r:rnd(20,140),a:rnd(0,Math.PI*2),
+      s:rnd(.00006,.00022)*(Math.random()<.5?-1:1),size:rnd(.6,1.9),o:rnd(.18,.5),dx:rnd(-.004,.004),dy:rnd(-.003,.003)});
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#B5482A';
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i], ang=d.a+t*d.s;
+      d.cx+=d.dx; d.cy+=d.dy;
+      if(d.cx<-150)d.cx=W+150; if(d.cx>W+150)d.cx=-150; if(d.cy<-150)d.cy=H+150; if(d.cy>H+150)d.cy=-150;
+      var x=d.cx+Math.cos(ang)*d.r, y=d.cy+Math.sin(ang)*d.r*.6;
+      ctx.globalAlpha=d.o; ctx.beginPath(); ctx.arc(x,y,d.size,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(t){ draw(t); raf=running?requestAnimationFrame(loop):null; }
+  build();
+  if(reduce){ draw(0); }
+  else{
+    raf=requestAnimationFrame(loop);
+    new IntersectionObserver(function(e){ running=e[0].isIntersecting&&!document.hidden; if(running&&!raf) raf=requestAnimationFrame(loop); }).observe(hero);
+    document.addEventListener('visibilitychange',function(){ running=!document.hidden; if(running&&!raf) raf=requestAnimationFrame(loop); });
+  }
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); if(reduce) draw(0); },150); });
+})();
+</script>
+</body>
+</html>
