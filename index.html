@@ -324,6 +324,15 @@
     background:linear-gradient(to bottom,rgba(243,232,218,0),var(--sand));
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%)}
+  /* Telefonon és érintőképernyőn: a drága effektek helyett könnyű változat */
+  @media (max-width:700px),(pointer:coarse){
+    .grain{display:none}
+    .hero::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+    .aura i,.glow,.video::before,.video::after,.offer::before,.offer::after,footer::before{
+      filter:none;animation:none;will-change:auto;
+      -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+    .rise{opacity:1;transform:none;animation:none}
+  }
   .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 <style id="preflight">
@@ -661,7 +670,8 @@
 (function(){
   var c=document.querySelector('.hero-dots'); if(!c) return;
   var hero=c.parentElement, ctx=c.getContext('2d');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // telefonon a pontok egyszer rajzolódnak ki, nem mozognak
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px), (pointer: coarse)').matches;
   var dots=[], W=0, H=0, dpr=1, running=true, raf=null;
   function rnd(a,b){return a+Math.random()*(b-a);}
   function build(){
@@ -691,7 +701,7 @@
     new IntersectionObserver(function(e){ running=e[0].isIntersecting&&!document.hidden; if(running&&!raf) raf=requestAnimationFrame(loop); }).observe(hero);
     document.addEventListener('visibilitychange',function(){ running=!document.hidden; if(running&&!raf) raf=requestAnimationFrame(loop); });
   }
-  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); if(reduce) draw(0); },150); });
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(hero.clientWidth===W&&hero.clientHeight===H) return; build(); if(reduce) draw(0); },150); });
 })();
 </script>
 </body>
