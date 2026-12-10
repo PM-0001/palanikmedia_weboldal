@@ -35,8 +35,19 @@
 <main>
   <figure>
     <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img src="landing_page_kepek/boraszat-teljes-oldal.webp?v=1" width="2160" height="14984" alt="A borászat webáruházának teljes kezdőoldala képként: nyitókép, a pincészet története, borválogatás, ajánlatok, galéria, vélemények és lábléc">
+    <picture>
+      <source media="(max-width: 700px)" srcset="landing_page_kepek/boraszat-teljes-oldal-1080.webp?v=1" width="1080" height="7492">
+      <img decoding="async" src="landing_page_kepek/boraszat-teljes-oldal.webp?v=1" width="2160" height="14984" alt="A borászat webáruházának teljes kezdőoldala képként: nyitókép, a pincészet története, borválogatás, ajánlatok, galéria, vélemények és lábléc">
+    </picture>
   </figure>
 </main>
+<script>
+// Ha a főoldalról jöttek, visszalépünk: a böngésző azonnal, ugyanott mutatja, újratöltés nélkül.
+document.querySelector('.back').addEventListener('click',function(e){
+  if(!document.referrer||history.length<2||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  var from=new URL(document.referrer),home=[new URL('index.html',location.href),new URL('./',location.href)];
+  if(home.some(function(h){return h.origin===from.origin&&h.pathname===from.pathname;})){e.preventDefault();history.back();}
+});
+</script>
 </body>
 </html>
