@@ -161,6 +161,11 @@
   .cs-slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-spring),visibility 0s 0s}
   @media(prefers-reduced-motion:reduce){.cs-slide,.cs-slide.is-active{transition:none;transform:none}}
   .ba-item{margin:0;min-width:0}
+  .full-link{display:block;position:relative}
+  .full-link span{position:absolute;right:12px;bottom:12px;padding:6px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.5;box-shadow:0 8px 20px -10px rgba(181,72,42,.8);transition:transform .35s var(--ease-spring),opacity .2s ease}
+  .full-link:hover span{transform:translateY(-3px) scale(1.04)}
+  .full-link:active span{transform:none;opacity:.85}
+  .full-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:14px}
   .frame{border-radius:14px;overflow:hidden;background:var(--white)}
   .frame img{display:block;width:100%;height:auto;aspect-ratio:1400/804}
   .frame-old{box-shadow:0 1px 2px rgba(17,19,21,.06),0 8px 20px -10px rgba(17,19,21,.22);filter:saturate(.85)}
@@ -353,10 +358,10 @@
     <p class="note rise d3">15 perc · Zoomon · kötetlenül, kötelezettség nélkül</p>
 
     <div class="show rise d4">
-      <figure class="shot shot-side shot-left" tabindex="0">
+      <a class="shot shot-side shot-left" href="boraszat.html" aria-label="Borászat webáruháza – a teljes oldal megtekintése">
         <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="landing_page_kepek/hero-boraszat-v2.webp?v=1" srcset="landing_page_kepek/hero-boraszat-v2-800.webp?v=1 800w, landing_page_kepek/hero-boraszat-v2.webp?v=1 1400w" sizes="(max-width: 700px) 92vw, 600px" width="1400" height="804" alt="Borászat webáruházának kezdőoldala: „Kézzel szedett szőlő, kivételes borminőség” felirat sötét háttéren, termékböngésző gombbal">
-      </figure>
+      </a>
       <figure class="shot shot-side shot-right" tabindex="0">
         <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="landing_page_kepek/hero-meheszet-v2.webp?v=1" srcset="landing_page_kepek/hero-meheszet-v2-800.webp?v=1 800w, landing_page_kepek/hero-meheszet-v2.webp?v=1 1400w" sizes="(max-width: 700px) 92vw, 600px" width="1400" height="804" alt="Kézműves méhészet webáruházának kezdőoldala: a méhész bemutatkozása, vásárlás gomb és lépsejtmintás képmező">
@@ -420,7 +425,7 @@
             <span class="ba-arrow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
           </div>
           <figure class="ba-item">
-            <div class="frame frame-new"><img src="landing_page_kepek/hero-boraszat.webp?v=5" srcset="landing_page_kepek/hero-boraszat-800.webp?v=5 800w, landing_page_kepek/hero-boraszat.webp?v=5 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A borászat új, modern webáruháza: tűzpiros sáv és gomb, elegáns Garamond betűk, nagy fotó egy borospohárról"></div>
+            <div class="frame frame-new"><a class="full-link" href="boraszat.html"><img src="landing_page_kepek/hero-boraszat-v2.webp?v=1" srcset="landing_page_kepek/hero-boraszat-v2-800.webp?v=1 800w, landing_page_kepek/hero-boraszat-v2.webp?v=1 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="Borászat webáruházának kezdőoldala: „Kézzel szedett szőlő, kivételes borminőség” felirat sötét háttéren, termékböngésző gombbal"><span>Teljes oldal megtekintése</span></a></div>
             <figcaption>2026-os, modern verzió</figcaption>
           </figure>
         </div>
@@ -433,7 +438,7 @@
             <span class="ba-arrow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
           </div>
           <figure class="ba-item">
-            <div class="frame frame-new"><img src="landing_page_kepek/hero-meheszet.webp?v=5" srcset="landing_page_kepek/hero-meheszet-800.webp?v=5 800w, landing_page_kepek/hero-meheszet.webp?v=5 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="A méhészet új, modern webáruháza: mézsárga sáv és gomb, barátságos, vastag betűk, nagy fotó csorgó mézről"></div>
+            <div class="frame frame-new"><img src="landing_page_kepek/hero-meheszet-v2.webp?v=1" srcset="landing_page_kepek/hero-meheszet-v2-800.webp?v=1 800w, landing_page_kepek/hero-meheszet-v2.webp?v=1 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="804" loading="lazy" alt="Kézműves méhészet webáruházának kezdőoldala: a méhész bemutatkozása, vásárlás gomb és lépsejtmintás képmező"></div>
             <figcaption>2026-os, modern verzió</figcaption>
           </figure>
         </div>
@@ -608,7 +613,8 @@
     slides.forEach(function(s,k){var on=k===cur;s.classList.toggle('is-active',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');});
     tabs.forEach(function(t,k){var on=k===cur;t.classList.toggle('is-active',on);t.setAttribute('aria-pressed',on?'true':'false');});
   }
-  function start(){clearInterval(timer);timer=setInterval(function(){show(cur+1);},3000);}
+  var track=document.querySelector('.cs-track');
+  function start(){clearInterval(timer);timer=setInterval(function(){if(!track.matches(':hover,:focus-within'))show(cur+1);},3000);}
   tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i);start();});});
   start();
 })();
