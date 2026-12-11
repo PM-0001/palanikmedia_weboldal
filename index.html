@@ -534,6 +534,7 @@
             </div>
             <!-- spamcsapda: emberek nem látják és nem töltik ki, a robotok igen -->
             <div class="hp" aria-hidden="true"><label>Ezt a mezőt hagyja üresen<input type="text" name="weboldal_cim" tabindex="-1" autocomplete="off"></label></div>
+            <p id="booking-error" role="alert" hidden style="color:var(--accent);font-weight:600;margin:0 0 14px"></p>
             <button type="submit" class="btn btn-blue">Lefoglalom az időpontot</button>
             <p class="alt">Inkább telefonálna? Hívjon bátran: <a href="tel:+36205393447" class="tel-link">+36 20 539 3447</a></p>
           </div>
@@ -589,7 +590,7 @@
 {
   const form = document.getElementById('booking');
   form.addEventListener('input', function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); });
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     // szóközök levágása, a webshopcím kiegészítése https://-sel, ha hiányzik
     form.querySelectorAll('input:not([type=hidden])').forEach(function (i) { i.value = i.value.trim(); });
@@ -602,7 +603,35 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     // robot töltötte ki a rejtett mezőt: csendben eldobjuk
     if (form.elements.weboldal_cim.value) return;
-    // TODO: itt kell elküldeni az adatokat egy űrlapkezelő szolgáltatásnak (pl. Formspree, Make, Zapier) vagy naptárnak.
+    const btn = form.querySelector('button[type=submit]');
+    const err = document.getElementById('booking-error');
+    err.hidden = true;
+    btn.disabled = true;
+    let ok = false;
+    try {
+      const res = await fetch('https://nszvezsrqhwqrspmcmpg.supabase.co/rest/v1/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'sb_publishable_qQfJaD2pAfmwYNJKqH0NQw_zf5WphqU',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          nev: form.elements.nev.value,
+          uzlet: form.elements.uzlet.value,
+          telefon: form.elements.telefon.value,
+          email: form.elements.email.value,
+          webshop: shop.value || null
+        })
+      });
+      ok = res.ok;
+    } catch (_) {}
+    if (!ok) {
+      err.textContent = 'Sajnos nem sikerült elküldeni. Kérjük, próbálja újra, vagy hívjon: +36 20 539 3447';
+      err.hidden = false;
+      btn.disabled = false;
+      return;
+    }
     document.getElementById('booking-fields').hidden = true;
     const done = document.getElementById('booking-done');
     done.hidden = false;
